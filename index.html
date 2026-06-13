@@ -1,0 +1,1542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WaveRider Early Access Investor Survey</title>
+  <style>
+    /* ── Reset & Base ─────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #0B1220;
+      --navy-light: #111B2E;
+      --navy-card: #151F33;
+      --blue: #2563EB;
+      --blue-hover: #1D4ED8;
+      --green: #10B981;
+      --green-dim: rgba(16, 185, 129, 0.12);
+      --white: #FFFFFF;
+      --gray-100: #F1F5F9;
+      --gray-300: #CBD5E1;
+      --gray-400: #94A3B8;
+      --gray-500: #64748B;
+      --red: #EF4444;
+      --radius: 12px;
+      --radius-lg: 16px;
+      --shadow: 0 4px 24px rgba(0, 0, 0, 0.25);
+      --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: var(--navy);
+      color: var(--gray-100);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* ── Layout ───────────────────────────────────────────────── */
+    .page-wrapper {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+
+    /* ── Header ───────────────────────────────────────────────── */
+    .header {
+      text-align: center;
+      margin-bottom: 32px;
+      animation: fadeDown 0.6s ease both;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .logo-icon {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, var(--blue), var(--green));
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+
+    .logo-text {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: -0.5px;
+    }
+
+    .header h1 {
+      font-size: clamp(1.4rem, 4vw, 1.85rem);
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 8px;
+      letter-spacing: -0.3px;
+    }
+
+    .header .subtitle {
+      font-size: 1rem;
+      color: var(--gray-400);
+      margin-bottom: 16px;
+    }
+
+    .header .description {
+      font-size: 0.9rem;
+      color: var(--gray-500);
+      background: var(--navy-light);
+      border: 1px solid rgba(37, 99, 235, 0.2);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      line-height: 1.55;
+    }
+
+    /* ── Progress Bar ─────────────────────────────────────────── */
+    .progress-container {
+      margin-bottom: 28px;
+      animation: fadeDown 0.6s 0.1s ease both;
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--gray-400);
+      margin-bottom: 8px;
+    }
+
+    .progress-track {
+      height: 6px;
+      background: var(--navy-light);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--blue), var(--green));
+      border-radius: 99px;
+      width: 0%;
+      transition: width var(--transition);
+    }
+
+    /* ── Cards / Steps ────────────────────────────────────────── */
+    .step {
+      background: var(--white);
+      color: #1E293B;
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      display: none;
+      animation: fadeUp 0.45s ease both;
+    }
+
+    .step.active { display: block; }
+
+    .step-number {
+      display: inline-block;
+      background: var(--green-dim);
+      color: var(--green);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 4px 10px;
+      border-radius: 99px;
+      margin-bottom: 12px;
+    }
+
+    .step h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .step .hint {
+      font-size: 0.85rem;
+      color: var(--gray-500);
+      margin-bottom: 20px;
+    }
+
+    /* ── Form Controls ────────────────────────────────────────── */
+    .option-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border: 2px solid var(--gray-100);
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: border-color var(--transition), background var(--transition);
+      font-size: 0.95rem;
+      font-weight: 500;
+      user-select: none;
+    }
+
+    .option-label:hover {
+      border-color: var(--blue);
+      background: rgba(37, 99, 235, 0.04);
+    }
+
+    .option-label.selected {
+      border-color: var(--blue);
+      background: rgba(37, 99, 235, 0.06);
+    }
+
+    .option-label input[type="radio"],
+    .option-label input[type="checkbox"] {
+      accent-color: var(--blue);
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .wtp-prices {
+      flex: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .wtp-monthly {
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .wtp-yearly {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--gray-500);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .wtp-period {
+      font-weight: 400;
+      font-size: 0.8rem;
+      color: var(--gray-400);
+    }
+
+    .dynamic-section {
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid var(--gray-100);
+      display: none;
+      animation: fadeUp 0.35s ease both;
+    }
+
+    .dynamic-section.visible { display: block; }
+
+    .section-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--gray-500);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 12px;
+    }
+
+    .amount-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 8px;
+    }
+
+    .amount-btn {
+      padding: 12px 10px;
+      border: 2px solid var(--gray-100);
+      border-radius: var(--radius);
+      background: var(--white);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #334155;
+      cursor: pointer;
+      transition: all var(--transition);
+      text-align: center;
+    }
+
+    .amount-btn:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+
+    .amount-btn.selected {
+      border-color: var(--blue);
+      background: rgba(37, 99, 235, 0.08);
+      color: var(--blue);
+    }
+
+    .custom-input-wrap {
+      margin-top: 10px;
+      display: none;
+    }
+
+    .custom-input-wrap.visible { display: block; }
+
+    .custom-input-wrap input,
+    .text-input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 2px solid var(--gray-100);
+      border-radius: var(--radius);
+      font-size: 0.95rem;
+      color: #1E293B;
+      transition: border-color var(--transition);
+      outline: none;
+    }
+
+    .custom-input-wrap input:focus,
+    .text-input:focus,
+    .textarea-input:focus {
+      border-color: var(--blue);
+    }
+
+    .textarea-input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 2px solid var(--gray-100);
+      border-radius: var(--radius);
+      font-size: 0.95rem;
+      color: #1E293B;
+      transition: border-color var(--transition);
+      outline: none;
+      resize: vertical;
+      min-height: 110px;
+      font-family: inherit;
+      line-height: 1.5;
+    }
+
+    .projection-summary {
+      margin-bottom: 22px;
+    }
+
+    .projection-summary .projection-card {
+      margin-top: 0;
+      display: block;
+    }
+
+    /* ── Projection Card ──────────────────────────────────────── */
+    .projection-card {
+      margin-top: 20px;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      border: 1px solid rgba(37, 99, 235, 0.3);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      color: var(--gray-100);
+      display: none;
+      animation: fadeUp 0.4s ease both;
+    }
+
+    .projection-card.visible { display: block; }
+
+    .projection-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .projection-card h3::before {
+      content: '📈';
+      font-size: 1.1rem;
+    }
+
+    .projection-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.9rem;
+    }
+
+    .projection-row:last-of-type { border-bottom: none; }
+
+    .projection-row .label { color: var(--gray-400); }
+
+    .projection-row .value {
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .projection-row.gain .value { color: var(--green); }
+
+    .projection-disclaimer {
+      margin-top: 14px;
+      font-size: 0.75rem;
+      color: var(--gray-500);
+      font-style: italic;
+      line-height: 1.4;
+    }
+
+    /* ── Contact Fields ───────────────────────────────────────── */
+    .contact-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #475569;
+      margin-bottom: 6px;
+    }
+
+    .field-group .optional {
+      font-weight: 400;
+      color: var(--gray-400);
+    }
+
+    /* ── Navigation Buttons ───────────────────────────────────── */
+    .nav-buttons {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 14px 20px;
+      border: none;
+      border-radius: var(--radius);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .btn-back {
+      background: var(--gray-100);
+      color: #475569;
+    }
+
+    .btn-back:hover { background: var(--gray-300); }
+
+    .btn-next,
+    .btn-submit {
+      background: var(--blue);
+      color: var(--white);
+    }
+
+    .btn-next:hover,
+    .btn-submit:hover { background: var(--blue-hover); }
+
+    .btn-submit {
+      width: 100%;
+      padding: 18px;
+      font-size: 1.05rem;
+      margin-top: 8px;
+      letter-spacing: 0.2px;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* ── Error Messages ───────────────────────────────────────── */
+    .error-msg {
+      color: var(--red);
+      font-size: 0.82rem;
+      margin-top: 10px;
+      display: none;
+    }
+
+    .error-msg.visible { display: block; }
+
+    /* ── Success Screen ───────────────────────────────────────── */
+    .success-screen {
+      display: none;
+      text-align: center;
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 48px 28px;
+      box-shadow: var(--shadow);
+      animation: fadeUp 0.5s ease both;
+    }
+
+    .success-screen.visible { display: block; }
+
+    .success-icon {
+      width: 72px;
+      height: 72px;
+      background: var(--green-dim);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 36px;
+    }
+
+    .success-screen h2 {
+      font-size: 1.5rem;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .success-screen p {
+      color: var(--gray-500);
+      font-size: 0.95rem;
+      max-width: 380px;
+      margin: 0 auto;
+    }
+
+    /* ── Admin Dashboard ──────────────────────────────────────── */
+    .admin-dashboard {
+      display: none;
+      margin-top: 40px;
+      background: var(--navy-card);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      animation: fadeUp 0.5s ease both;
+    }
+
+    .admin-dashboard.visible { display: block; }
+
+    .admin-dashboard h2 {
+      font-size: 1.1rem;
+      color: var(--green);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .admin-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 14px;
+    }
+
+    .stat-card {
+      background: var(--navy-light);
+      border-radius: var(--radius);
+      padding: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .stat-card .stat-label {
+      font-size: 0.75rem;
+      color: var(--gray-400);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 6px;
+    }
+
+    .stat-card .stat-value {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .admin-actions {
+      margin-top: 18px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-admin {
+      padding: 10px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: var(--radius);
+      background: transparent;
+      color: var(--gray-300);
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .btn-admin:hover {
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    .btn-admin.danger:hover {
+      border-color: var(--red);
+      color: var(--red);
+    }
+
+    /* ── Animations ───────────────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Responsive ─────────────────────────────────────────── */
+    @media (min-width: 480px) {
+      .page-wrapper { padding: 40px 24px 60px; }
+      .step { padding: 32px 28px; }
+      .amount-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (min-width: 640px) {
+      .header h1 { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-wrapper">
+
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <div class="logo-icon">🌊</div>
+        <span class="logo-text">WaveRider</span>
+      </div>
+      <h1>WaveRider Early Access Investor Survey</h1>
+      <p class="subtitle">Help us build the future of AI-powered portfolio management.</p>
+      <p class="description">
+        WaveRider connects to your existing exchange account and manages investments using
+        algorithmic trading and AI-powered portfolio intelligence. WaveRider never holds customer funds.
+      </p>
+    </header>
+
+    <!-- Progress -->
+    <div class="progress-container" id="progressContainer">
+      <div class="progress-label">
+        <span>Survey Progress</span>
+        <span id="progressText">Step 1 of 6</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <!-- Survey Form -->
+    <form id="surveyForm" novalidate>
+
+      <!-- Step 1: Investment Preference -->
+      <div class="step active" data-step="1">
+        <span class="step-number">Question 1</span>
+        <h2>How would you prefer to invest?</h2>
+        <p class="hint">Select your preferred investment approach.</p>
+
+        <div class="option-group" id="investmentTypeGroup">
+          <label class="option-label">
+            <input type="radio" name="investmentType" value="sip">
+            Monthly SIP
+          </label>
+          <label class="option-label">
+            <input type="radio" name="investmentType" value="lump">
+            One-Time Lump Sum
+          </label>
+          <label class="option-label">
+            <input type="radio" name="investmentType" value="both">
+            Combination of Both
+          </label>
+        </div>
+
+        <!-- SIP Amount -->
+        <div class="dynamic-section" id="sipSection">
+          <p class="section-title">Monthly SIP Amount</p>
+          <div class="amount-grid" id="sipAmountGrid">
+            <button type="button" class="amount-btn" data-amount="2000">₹2,000/mo</button>
+            <button type="button" class="amount-btn" data-amount="5000">₹5,000/mo</button>
+            <button type="button" class="amount-btn" data-amount="10000">₹10,000/mo</button>
+            <button type="button" class="amount-btn" data-amount="25000">₹25,000/mo</button>
+            <button type="button" class="amount-btn" data-amount="50000">₹50,000/mo</button>
+            <button type="button" class="amount-btn" data-amount="custom">Custom</button>
+          </div>
+          <div class="custom-input-wrap" id="sipCustomWrap">
+            <input type="number" id="sipCustomInput" placeholder="Enter monthly amount (₹)" min="1">
+          </div>
+        </div>
+
+        <!-- Lump Sum Amount -->
+        <div class="dynamic-section" id="lumpSection">
+          <p class="section-title">Lump Sum Amount</p>
+          <div class="amount-grid" id="lumpAmountGrid">
+            <button type="button" class="amount-btn" data-amount="10000">₹10,000</button>
+            <button type="button" class="amount-btn" data-amount="50000">₹50,000</button>
+            <button type="button" class="amount-btn" data-amount="100000">₹1,00,000</button>
+            <button type="button" class="amount-btn" data-amount="500000">₹5,00,000</button>
+            <button type="button" class="amount-btn" data-amount="1000000">₹10,00,000</button>
+            <button type="button" class="amount-btn" data-amount="custom">Custom</button>
+          </div>
+          <div class="custom-input-wrap" id="lumpCustomWrap">
+            <input type="number" id="lumpCustomInput" placeholder="Enter lump sum amount (₹)" min="1">
+          </div>
+        </div>
+
+        <p class="error-msg" id="step1Error">Please select an investment type and amount.</p>
+
+        <div class="nav-buttons">
+          <button type="button" class="btn btn-next" data-goto="2">Continue</button>
+        </div>
+      </div>
+
+      <!-- Step 2: Expected Return -->
+      <div class="step" data-step="2">
+        <span class="step-number">Question 2</span>
+        <h2>What annual portfolio growth would make WaveRider valuable to you?</h2>
+        <p class="hint">Select your target annual return expectation.</p>
+
+        <div class="option-group" id="returnGroup">
+          <label class="option-label">
+            <input type="radio" name="expectedReturn" value="10"> 10%
+          </label>
+          <label class="option-label">
+            <input type="radio" name="expectedReturn" value="15"> 15%
+          </label>
+          <label class="option-label">
+            <input type="radio" name="expectedReturn" value="20"> 20%
+          </label>
+          <label class="option-label">
+            <input type="radio" name="expectedReturn" value="25"> 25%
+          </label>
+          <label class="option-label">
+            <input type="radio" name="expectedReturn" value="30"> 30%
+          </label>
+        </div>
+
+        <!-- Live Projection -->
+        <div class="projection-card" id="projectionCard">
+          <h3>Your Projection</h3>
+          <div id="projectionContent"></div>
+          <p class="projection-disclaimer">
+            Illustrative projection only. Actual market performance may vary.
+          </p>
+        </div>
+
+        <p class="error-msg" id="step2Error">Please select an expected return.</p>
+
+        <div class="nav-buttons">
+          <button type="button" class="btn btn-back" data-goto="1">Back</button>
+          <button type="button" class="btn btn-next" data-goto="3">Continue</button>
+        </div>
+      </div>
+
+      <!-- Step 3: Willingness to Pay -->
+      <div class="step" data-step="3">
+        <span class="step-number">Question 3</span>
+        <h2>How much would you be willing to pay per month for WaveRider?</h2>
+        <p class="hint">Given your projected portfolio below, select the monthly price you'd consider fair.</p>
+
+        <div class="projection-summary">
+          <div class="projection-card visible" id="step3ProjectionSummary">
+            <h3>Your 1-Year Projection</h3>
+            <div id="step3ProjectionContent"></div>
+            <p class="projection-disclaimer">
+              Illustrative projection only. Actual market performance may vary.
+            </p>
+          </div>
+        </div>
+
+        <div class="option-group" id="wtpGroup">
+          <label class="option-label">
+            <input type="radio" name="willingnessToPay" value="199">
+            <span class="wtp-prices">
+              <span class="wtp-monthly">₹199<span class="wtp-period">/mo</span></span>
+              <span class="wtp-yearly">₹2,388<span class="wtp-period">/yr</span></span>
+            </span>
+          </label>
+          <label class="option-label">
+            <input type="radio" name="willingnessToPay" value="499">
+            <span class="wtp-prices">
+              <span class="wtp-monthly">₹499<span class="wtp-period">/mo</span></span>
+              <span class="wtp-yearly">₹5,988<span class="wtp-period">/yr</span></span>
+            </span>
+          </label>
+          <label class="option-label">
+            <input type="radio" name="willingnessToPay" value="999">
+            <span class="wtp-prices">
+              <span class="wtp-monthly">₹999<span class="wtp-period">/mo</span></span>
+              <span class="wtp-yearly">₹11,988<span class="wtp-period">/yr</span></span>
+            </span>
+          </label>
+          <label class="option-label">
+            <input type="radio" name="willingnessToPay" value="1999">
+            <span class="wtp-prices">
+              <span class="wtp-monthly">₹1,999<span class="wtp-period">/mo</span></span>
+              <span class="wtp-yearly">₹23,988<span class="wtp-period">/yr</span></span>
+            </span>
+          </label>
+          <label class="option-label">
+            <input type="radio" name="willingnessToPay" value="4999">
+            <span class="wtp-prices">
+              <span class="wtp-monthly">₹4,999+<span class="wtp-period">/mo</span></span>
+              <span class="wtp-yearly">₹59,988+<span class="wtp-period">/yr</span></span>
+            </span>
+          </label>
+        </div>
+
+        <p class="error-msg" id="step3Error">Please select a price point.</p>
+
+        <div class="nav-buttons">
+          <button type="button" class="btn btn-back" data-goto="2">Back</button>
+          <button type="button" class="btn btn-next" data-goto="4">Continue</button>
+        </div>
+      </div>
+
+      <!-- Step 4: Concerns -->
+      <div class="step" data-step="4">
+        <span class="step-number">Question 4</span>
+        <h2>What is your biggest concern?</h2>
+        <p class="hint">Select all that apply.</p>
+
+        <div class="option-group" id="concernsGroup">
+          <label class="option-label">
+            <input type="checkbox" name="concerns" value="Trust"> Trust
+          </label>
+          <label class="option-label">
+            <input type="checkbox" name="concerns" value="Performance"> Performance
+          </label>
+          <label class="option-label">
+            <input type="checkbox" name="concerns" value="Security of Funds"> Security of Funds
+          </label>
+          <label class="option-label">
+            <input type="checkbox" name="concerns" value="Subscription Cost"> Subscription Cost
+          </label>
+          <label class="option-label">
+            <input type="checkbox" name="concerns" value="Complexity"> Complexity
+          </label>
+          <label class="option-label">
+            <input type="checkbox" name="concerns" value="Regulation"> Regulation
+          </label>
+          <label class="option-label">
+            <input type="checkbox" name="concerns" value="Other" id="concernOtherCheck"> Other
+          </label>
+        </div>
+
+        <div class="custom-input-wrap" id="concernOtherWrap" style="margin-top:14px;">
+          <input type="text" class="text-input" id="concernOtherInput" placeholder="Please describe your concern">
+        </div>
+
+        <p class="error-msg" id="step4Error">Please select at least one concern.</p>
+
+        <div class="nav-buttons">
+          <button type="button" class="btn btn-back" data-goto="3">Back</button>
+          <button type="button" class="btn btn-next" data-goto="5">Continue</button>
+        </div>
+      </div>
+
+      <!-- Step 5: Recommendation -->
+      <div class="step" data-step="5">
+        <span class="step-number">Question 5</span>
+        <h2>If a friend showed you verified results and recommended WaveRider, would you try it?</h2>
+        <p class="hint">How likely are you to sign up based on a trusted referral?</p>
+
+        <div class="option-group" id="recommendGroup">
+          <label class="option-label">
+            <input type="radio" name="recommendationLikelihood" value="Definitely"> Definitely
+          </label>
+          <label class="option-label">
+            <input type="radio" name="recommendationLikelihood" value="Probably"> Probably
+          </label>
+          <label class="option-label">
+            <input type="radio" name="recommendationLikelihood" value="Maybe"> Maybe
+          </label>
+          <label class="option-label">
+            <input type="radio" name="recommendationLikelihood" value="Probably Not"> Probably Not
+          </label>
+          <label class="option-label">
+            <input type="radio" name="recommendationLikelihood" value="Definitely Not"> Definitely Not
+          </label>
+        </div>
+
+        <p class="error-msg" id="step5Error">Please select an option.</p>
+
+        <div class="nav-buttons">
+          <button type="button" class="btn btn-back" data-goto="4">Back</button>
+          <button type="button" class="btn btn-next" data-goto="6">Continue</button>
+        </div>
+      </div>
+
+      <!-- Step 6: Contact & Submit -->
+      <div class="step" data-step="6">
+        <span class="step-number">Contact</span>
+        <h2>Stay in the loop</h2>
+        <p class="hint">Optional — share your details to get early access updates.</p>
+
+        <div class="contact-grid">
+          <div class="field-group">
+            <label>Name <span class="optional">(optional)</span></label>
+            <input type="text" class="text-input" id="contactName" placeholder="Your full name">
+          </div>
+          <div class="field-group">
+            <label>Email <span class="optional">(optional)</span></label>
+            <input type="email" class="text-input" id="contactEmail" placeholder="you@email.com">
+          </div>
+          <div class="field-group">
+            <label>Questions, suggestions, or needs <span class="optional">(optional)</span></label>
+            <textarea class="textarea-input" id="contactFeedback" placeholder="Share any questions, feature ideas, or specific needs you'd like WaveRider to address…"></textarea>
+          </div>
+        </div>
+
+        <p class="error-msg" id="step6Error"></p>
+
+        <div class="nav-buttons" style="margin-bottom:12px;">
+          <button type="button" class="btn btn-back" data-goto="5">Back</button>
+        </div>
+
+        <button type="submit" class="btn btn-submit" id="submitBtn">Submit Survey</button>
+      </div>
+
+    </form>
+
+    <!-- Success Screen -->
+    <div class="success-screen" id="successScreen">
+      <div class="success-icon">✓</div>
+      <h2>Thank You!</h2>
+      <p>Your responses have been recorded. We appreciate your input in shaping WaveRider's future.</p>
+    </div>
+
+    <!-- Admin Dashboard (visible with ?admin=true) -->
+    <div class="admin-dashboard" id="adminDashboard">
+      <h2>📊 Survey Analytics Dashboard</h2>
+      <div class="admin-grid" id="adminStats"></div>
+      <div class="admin-actions">
+        <button type="button" class="btn-admin" id="refreshAdmin">Refresh Data</button>
+        <button type="button" class="btn-admin" id="exportAdmin">Export JSON</button>
+        <button type="button" class="btn-admin danger" id="clearAdmin">Clear All Data</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    /* ══════════════════════════════════════════════════════════════
+       CONFIGURATION
+       Set GOOGLE_SCRIPT_URL to your deployed Apps Script web app URL.
+       Leave empty to store responses in browser localStorage.
+    ══════════════════════════════════════════════════════════════ */
+    const GOOGLE_SCRIPT_URL = "";
+
+    const STORAGE_KEY = "waverider_survey_responses";
+    const TOTAL_STEPS = 6;
+
+    /* ── State ──────────────────────────────────────────────────── */
+    const state = {
+      currentStep: 1,
+      investmentType: null,
+      sipAmount: null,
+      lumpSumAmount: null,
+      expectedReturn: null,
+      projectedValue: null,
+      projectedGain: null,
+    };
+
+    /* ── DOM References ─────────────────────────────────────────── */
+    const form = document.getElementById("surveyForm");
+    const progressFill = document.getElementById("progressFill");
+    const progressText = document.getElementById("progressText");
+    const successScreen = document.getElementById("successScreen");
+    const progressContainer = document.getElementById("progressContainer");
+
+    /* ── Utility: Currency Formatting ───────────────────────────── */
+    function formatINR(amount) {
+      return "₹" + Math.round(amount).toLocaleString("en-IN");
+    }
+
+    /* ── Utility: Most Common Value ─────────────────────────────── */
+    function mostCommon(arr) {
+      if (!arr.length) return "—";
+      const freq = {};
+      arr.forEach(v => { freq[v] = (freq[v] || 0) + 1; });
+      return Object.entries(freq).sort((a, b) => b[1] - a[1])[0][0];
+    }
+
+    /* ── Progress Indicator ─────────────────────────────────────── */
+    function updateProgress() {
+      const pct = ((state.currentStep - 1) / TOTAL_STEPS) * 100;
+      progressFill.style.width = pct + "%";
+      progressText.textContent = `Step ${state.currentStep} of ${TOTAL_STEPS}`;
+    }
+
+    function goToStep(step) {
+      document.querySelectorAll(".step").forEach(s => s.classList.remove("active"));
+      const target = document.querySelector(`.step[data-step="${step}"]`);
+      if (target) {
+        target.classList.add("active");
+        state.currentStep = step;
+        updateProgress();
+        if (step === 3) renderStep3ProjectionSummary();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    /** Compact projection recap shown on Step 3 */
+    function renderStep3ProjectionSummary() {
+      const content = document.getElementById("step3ProjectionContent");
+      const type = state.investmentType;
+      const rate = state.expectedReturn;
+      const sip = state.sipAmount;
+      const lump = state.lumpSumAmount;
+      const annualRate = rate / 100;
+
+      let rows = `<div class="projection-row"><span class="label">Expected Return</span><span class="value">${rate}%</span></div>`;
+
+      if (type === "both" && sip > 0 && lump > 0) {
+        const sipProjected = calcSIPFV(sip, annualRate);
+        const lumpProjected = calcLumpFV(lump, annualRate);
+        const totalInvested = sip * 12 + lump;
+        const totalProjected = sipProjected + lumpProjected;
+        const totalGain = totalProjected - totalInvested;
+        rows += `
+          <div class="projection-row"><span class="label">Monthly SIP</span><span class="value">${formatINR(sip)}</span></div>
+          <div class="projection-row"><span class="label">Lump Sum</span><span class="value">${formatINR(lump)}</span></div>
+          <div class="projection-row"><span class="label">Total Invested (1 yr)</span><span class="value">${formatINR(totalInvested)}</span></div>
+          <div class="projection-row"><span class="label">Projected Portfolio</span><span class="value">${formatINR(totalProjected)}</span></div>
+          <div class="projection-row gain"><span class="label">Estimated Gain</span><span class="value">+${formatINR(totalGain)}</span></div>
+        `;
+      } else if (type === "sip" && sip > 0) {
+        const invested = sip * 12;
+        const projected = calcSIPFV(sip, annualRate);
+        const gain = projected - invested;
+        rows += `
+          <div class="projection-row"><span class="label">Monthly SIP</span><span class="value">${formatINR(sip)}</span></div>
+          <div class="projection-row"><span class="label">Total Invested (1 yr)</span><span class="value">${formatINR(invested)}</span></div>
+          <div class="projection-row"><span class="label">Projected Portfolio</span><span class="value">${formatINR(projected)}</span></div>
+          <div class="projection-row gain"><span class="label">Estimated Gain</span><span class="value">+${formatINR(gain)}</span></div>
+        `;
+      } else if (type === "lump" && lump > 0) {
+        const projected = calcLumpFV(lump, annualRate);
+        const gain = projected - lump;
+        rows += `
+          <div class="projection-row"><span class="label">Initial Investment</span><span class="value">${formatINR(lump)}</span></div>
+          <div class="projection-row"><span class="label">Projected Portfolio</span><span class="value">${formatINR(projected)}</span></div>
+          <div class="projection-row gain"><span class="label">Estimated Gain</span><span class="value">+${formatINR(gain)}</span></div>
+        `;
+      }
+
+      content.innerHTML = rows;
+    }
+
+    /* ── Option Label Highlighting ──────────────────────────────── */
+    function bindOptionHighlight(groupEl) {
+      groupEl.querySelectorAll(".option-label").forEach(label => {
+        const input = label.querySelector("input");
+        const update = () => {
+          if (input.type === "radio") {
+            groupEl.querySelectorAll(".option-label").forEach(l => l.classList.remove("selected"));
+            if (input.checked) label.classList.add("selected");
+          } else {
+            label.classList.toggle("selected", input.checked);
+          }
+        };
+        input.addEventListener("change", update);
+        update();
+      });
+    }
+
+    document.querySelectorAll(".option-group").forEach(bindOptionHighlight);
+
+    /* ── Amount Button Selection ────────────────────────────────── */
+    function bindAmountGrid(gridEl, customWrap, customInput, stateKey) {
+      gridEl.querySelectorAll(".amount-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          gridEl.querySelectorAll(".amount-btn").forEach(b => b.classList.remove("selected"));
+          btn.classList.add("selected");
+
+          if (btn.dataset.amount === "custom") {
+            customWrap.classList.add("visible");
+            state[stateKey] = parseFloat(customInput.value) || null;
+          } else {
+            customWrap.classList.remove("visible");
+            state[stateKey] = parseFloat(btn.dataset.amount);
+          }
+          updateProjection();
+        });
+      });
+
+      customInput.addEventListener("input", () => {
+        state[stateKey] = parseFloat(customInput.value) || null;
+        updateProjection();
+      });
+    }
+
+    bindAmountGrid(
+      document.getElementById("sipAmountGrid"),
+      document.getElementById("sipCustomWrap"),
+      document.getElementById("sipCustomInput"),
+      "sipAmount"
+    );
+
+    bindAmountGrid(
+      document.getElementById("lumpAmountGrid"),
+      document.getElementById("lumpCustomWrap"),
+      document.getElementById("lumpCustomInput"),
+      "lumpSumAmount"
+    );
+
+    /* ── Investment Type Toggle ─────────────────────────────────── */
+    document.querySelectorAll('input[name="investmentType"]').forEach(radio => {
+      radio.addEventListener("change", () => {
+        state.investmentType = radio.value;
+        const sipSec = document.getElementById("sipSection");
+        const lumpSec = document.getElementById("lumpSection");
+
+        sipSec.classList.toggle("visible", radio.value === "sip" || radio.value === "both");
+        lumpSec.classList.toggle("visible", radio.value === "lump" || radio.value === "both");
+
+        if (radio.value === "sip") state.lumpSumAmount = null;
+        if (radio.value === "lump") state.sipAmount = null;
+
+        updateProjection();
+      });
+    });
+
+    /* ── Expected Return → Projection ───────────────────────────── */
+    document.querySelectorAll('input[name="expectedReturn"]').forEach(radio => {
+      radio.addEventListener("change", () => {
+        state.expectedReturn = parseFloat(radio.value);
+        updateProjection();
+      });
+    });
+
+    /* ── Portfolio Projection Calculations ──────────────────────── */
+
+    /** Future value of monthly SIP over 12 months with compound growth */
+    function calcSIPFV(monthly, annualRate) {
+      const r = annualRate / 12;
+      const n = 12;
+      if (r === 0) return monthly * n;
+      return monthly * ((Math.pow(1 + r, n) - 1) / r);
+    }
+
+    /** Future value of lump sum after 1 year */
+    function calcLumpFV(principal, annualRate) {
+      return principal * (1 + annualRate);
+    }
+
+    function updateProjection() {
+      const card = document.getElementById("projectionCard");
+      const content = document.getElementById("projectionContent");
+
+      const type = state.investmentType;
+      const rate = state.expectedReturn;
+      const sip = state.sipAmount;
+      const lump = state.lumpSumAmount;
+
+      const hasReturn = rate != null;
+      const hasAmount =
+        (type === "sip" && sip > 0) ||
+        (type === "lump" && lump > 0) ||
+        (type === "both" && (sip > 0 || lump > 0));
+
+      if (!hasReturn || !hasAmount) {
+        card.classList.remove("visible");
+        state.projectedValue = null;
+        state.projectedGain = null;
+        return;
+      }
+
+      const annualRate = rate / 100;
+      let rows = "";
+      let totalInvested = 0;
+      let totalProjected = 0;
+
+      if ((type === "sip" || type === "both") && sip > 0) {
+        const invested = sip * 12;
+        const projected = calcSIPFV(sip, annualRate);
+        const gain = projected - invested;
+        totalInvested += invested;
+        totalProjected += projected;
+
+        rows += `
+          <div class="projection-row"><span class="label">Monthly SIP</span><span class="value">${formatINR(sip)}</span></div>
+          <div class="projection-row"><span class="label">Total Invested (1 yr)</span><span class="value">${formatINR(invested)}</span></div>
+          <div class="projection-row"><span class="label">SIP Projected Value</span><span class="value">${formatINR(projected)}</span></div>
+          <div class="projection-row gain"><span class="label">SIP Estimated Gain</span><span class="value">+${formatINR(gain)}</span></div>
+        `;
+      }
+
+      if ((type === "lump" || type === "both") && lump > 0) {
+        const projected = calcLumpFV(lump, annualRate);
+        const gain = projected - lump;
+        totalInvested += lump;
+        totalProjected += projected;
+
+        rows += `
+          <div class="projection-row"><span class="label">Initial Investment</span><span class="value">${formatINR(lump)}</span></div>
+          <div class="projection-row"><span class="label">Lump Sum Projected Value</span><span class="value">${formatINR(projected)}</span></div>
+          <div class="projection-row gain"><span class="label">Lump Sum Estimated Gain</span><span class="value">+${formatINR(gain)}</span></div>
+        `;
+      }
+
+      rows = `
+        <div class="projection-row"><span class="label">Expected Return</span><span class="value">${rate}%</span></div>
+        ${rows}
+      `;
+
+      if (type === "both" && sip > 0 && lump > 0) {
+        const totalGain = totalProjected - totalInvested;
+        rows += `
+          <div class="projection-row" style="border-top:1px solid rgba(255,255,255,0.15);margin-top:4px;padding-top:12px;">
+            <span class="label">Combined Projected Portfolio</span><span class="value">${formatINR(totalProjected)}</span>
+          </div>
+          <div class="projection-row gain"><span class="label">Combined Estimated Gain</span><span class="value">+${formatINR(totalGain)}</span></div>
+        `;
+        state.projectedValue = totalProjected;
+        state.projectedGain = totalGain;
+      } else if (type === "sip" && sip > 0) {
+        state.projectedValue = calcSIPFV(sip, annualRate);
+        state.projectedGain = state.projectedValue - sip * 12;
+      } else if (type === "lump" && lump > 0) {
+        state.projectedValue = calcLumpFV(lump, annualRate);
+        state.projectedGain = state.projectedValue - lump;
+      }
+
+      content.innerHTML = rows;
+      card.classList.add("visible");
+    }
+
+    /* ── Concern "Other" Toggle ─────────────────────────────────── */
+    const concernOtherCheck = document.getElementById("concernOtherCheck");
+    const concernOtherWrap = document.getElementById("concernOtherWrap");
+
+    concernOtherCheck.addEventListener("change", () => {
+      concernOtherWrap.classList.toggle("visible", concernOtherCheck.checked);
+    });
+
+    /* ── Step Validation ────────────────────────────────────────── */
+    function validateStep(step) {
+      hideAllErrors();
+
+      switch (step) {
+        case 1: {
+          const type = document.querySelector('input[name="investmentType"]:checked');
+          if (!type) { showError("step1Error"); return false; }
+          state.investmentType = type.value;
+          if (type.value === "sip" && !(state.sipAmount > 0)) {
+            showError("step1Error", "Please select a SIP amount."); return false;
+          }
+          if (type.value === "lump" && !(state.lumpSumAmount > 0)) {
+            showError("step1Error", "Please select a lump sum amount."); return false;
+          }
+          if (type.value === "both") {
+            if (!(state.sipAmount > 0) || !(state.lumpSumAmount > 0)) {
+              showError("step1Error", "Please select both SIP and lump sum amounts."); return false;
+            }
+          }
+          return true;
+        }
+        case 2: {
+          const ret = document.querySelector('input[name="expectedReturn"]:checked');
+          if (!ret) { showError("step2Error"); return false; }
+          state.expectedReturn = parseFloat(ret.value);
+          return true;
+        }
+        case 3: {
+          if (!document.querySelector('input[name="willingnessToPay"]:checked')) {
+            showError("step3Error"); return false;
+          }
+          return true;
+        }
+        case 4: {
+          const checked = document.querySelectorAll('input[name="concerns"]:checked');
+          if (!checked.length) { showError("step4Error"); return false; }
+          if (concernOtherCheck.checked && !document.getElementById("concernOtherInput").value.trim()) {
+            showError("step4Error", "Please describe your other concern."); return false;
+          }
+          return true;
+        }
+        case 5: {
+          if (!document.querySelector('input[name="recommendationLikelihood"]:checked')) {
+            showError("step5Error"); return false;
+          }
+          return true;
+        }
+        case 6: {
+          const email = document.getElementById("contactEmail").value.trim();
+          if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            showError("step6Error", "Please enter a valid email address."); return false;
+          }
+          return true;
+        }
+        default: return true;
+      }
+    }
+
+    function showError(id, msg) {
+      const el = document.getElementById(id);
+      if (msg) el.textContent = msg;
+      el.classList.add("visible");
+    }
+
+    function hideAllErrors() {
+      document.querySelectorAll(".error-msg").forEach(el => el.classList.remove("visible"));
+    }
+
+    /* ── Navigation Buttons ─────────────────────────────────────── */
+    document.querySelectorAll("[data-goto]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = parseInt(btn.dataset.goto, 10);
+        const current = state.currentStep;
+
+        if (target > current && !validateStep(current)) return;
+        goToStep(target);
+      });
+    });
+
+    /* ── Collect Form Data ──────────────────────────────────────── */
+    function collectResponses() {
+      const concerns = [];
+      document.querySelectorAll('input[name="concerns"]:checked').forEach(cb => {
+        if (cb.value === "Other") {
+          const other = document.getElementById("concernOtherInput").value.trim();
+          concerns.push(other ? `Other: ${other}` : "Other");
+        } else {
+          concerns.push(cb.value);
+        }
+      });
+
+      return {
+        timestamp: new Date().toISOString(),
+        investmentType: state.investmentType,
+        sipAmount: state.sipAmount,
+        lumpSumAmount: state.lumpSumAmount,
+        expectedReturn: state.expectedReturn,
+        projectedValue: state.projectedValue,
+        projectedGain: state.projectedGain,
+        willingnessToPay: parseInt(document.querySelector('input[name="willingnessToPay"]:checked')?.value, 10),
+        concerns,
+        recommendationLikelihood: document.querySelector('input[name="recommendationLikelihood"]:checked')?.value,
+        name: document.getElementById("contactName").value.trim() || null,
+        email: document.getElementById("contactEmail").value.trim() || null,
+        feedback: document.getElementById("contactFeedback").value.trim() || null,
+      };
+    }
+
+    /* ── Storage: localStorage ──────────────────────────────────── */
+    function saveToLocalStorage(data) {
+      const existing = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      existing.push(data);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(existing));
+    }
+
+    function getStoredResponses() {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    }
+
+    /* ── Storage: Google Apps Script ──────────────────────────────── */
+    async function postToGoogleScript(data) {
+      const res = await fetch(GOOGLE_SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+      return res;
+    }
+
+    /* ── Submit Handler ─────────────────────────────────────────── */
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!validateStep(6)) return;
+
+      const submitBtn = document.getElementById("submitBtn");
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Submitting…";
+
+      const data = collectResponses();
+
+      try {
+        if (GOOGLE_SCRIPT_URL) {
+          await postToGoogleScript(data);
+        } else {
+          saveToLocalStorage(data);
+        }
+
+        form.style.display = "none";
+        progressContainer.style.display = "none";
+        successScreen.classList.add("visible");
+
+        if (isAdminMode()) renderAdminDashboard();
+      } catch (err) {
+        showError("step6Error", "Submission failed. Please try again.");
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Submit Survey";
+        console.error("Submit error:", err);
+      }
+    });
+
+    /* ── Admin Dashboard ────────────────────────────────────────── */
+    function isAdminMode() {
+      return new URLSearchParams(window.location.search).get("admin") === "true";
+    }
+
+    function renderAdminDashboard() {
+      const responses = getStoredResponses();
+      const dash = document.getElementById("adminDashboard");
+      const stats = document.getElementById("adminStats");
+
+      if (!responses.length) {
+        stats.innerHTML = `<div class="stat-card"><div class="stat-label">Status</div><div class="stat-value" style="font-size:1rem;">No responses yet</div></div>`;
+        dash.classList.add("visible");
+        return;
+      }
+
+      const wtpValues = responses.map(r => r.willingnessToPay).filter(Boolean);
+      const avgWtp = wtpValues.length
+        ? formatINR(wtpValues.reduce((a, b) => a + b, 0) / wtpValues.length)
+        : "—";
+
+      const investAmounts = responses.map(r => {
+        if (r.investmentType === "sip") return r.sipAmount;
+        if (r.investmentType === "lump") return r.lumpSumAmount;
+        if (r.investmentType === "both") return `${r.sipAmount || 0} SIP + ${r.lumpSumAmount || 0} Lump`;
+        return null;
+      }).filter(Boolean);
+
+      const returns = responses.map(r => r.expectedReturn + "%");
+      const allConcerns = responses.flatMap(r => r.concerns || []);
+
+      stats.innerHTML = `
+        <div class="stat-card">
+          <div class="stat-label">Total Responses</div>
+          <div class="stat-value">${responses.length}</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Avg. Willingness to Pay</div>
+          <div class="stat-value">${avgWtp}<span style="font-size:0.7rem;color:var(--gray-400)">/mo</span></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Most Common Investment</div>
+          <div class="stat-value" style="font-size:1rem;">${mostCommon(investAmounts.map(String))}</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Most Common Return Expectation</div>
+          <div class="stat-value">${mostCommon(returns)}</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Most Common Concern</div>
+          <div class="stat-value" style="font-size:1rem;">${mostCommon(allConcerns)}</div>
+        </div>
+      `;
+
+      dash.classList.add("visible");
+    }
+
+    if (isAdminMode()) {
+      renderAdminDashboard();
+    }
+
+    document.getElementById("refreshAdmin")?.addEventListener("click", renderAdminDashboard);
+
+    document.getElementById("exportAdmin")?.addEventListener("click", () => {
+      const data = getStoredResponses();
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `waverider_survey_${Date.now()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("clearAdmin")?.addEventListener("click", () => {
+      if (confirm("Clear all stored survey responses? This cannot be undone.")) {
+        localStorage.removeItem(STORAGE_KEY);
+        renderAdminDashboard();
+      }
+    });
+
+    /* ── Init ───────────────────────────────────────────────────── */
+    updateProgress();
+  </script>
+
+  <!--
+  ══════════════════════════════════════════════════════════════════
+  SAMPLE GOOGLE APPS SCRIPT BACKEND
+  ══════════════════════════════════════════════════════════════════
+
+  Deploy as a Web App (Execute as: Me, Who has access: Anyone).
+
+  // ── Code.gs ─────────────────────────────────────────────────────
+
+  const SHEET_ID = "YOUR_GOOGLE_SHEET_ID";
+  const SHEET_NAME = "SurveyResponses";
+
+  function doPost(e) {
+    try {
+      const data = JSON.parse(e.postData.contents);
+      const sheet = SpreadsheetApp.openById(SHEET_ID).getSheetByName(SHEET_NAME);
+
+      // Create header row on first submission
+      if (sheet.getLastRow() === 0) {
+        sheet.appendRow([
+          "Timestamp", "Investment Type", "SIP Amount", "Lump Sum Amount",
+          "Expected Return", "Projected Value", "Projected Gain",
+          "Willingness to Pay", "Concerns", "Recommendation Likelihood",
+          "Name", "Email", "Feedback"
+        ]);
+      }
+
+      sheet.appendRow([
+        data.timestamp,
+        data.investmentType,
+        data.sipAmount || "",
+        data.lumpSumAmount || "",
+        data.expectedReturn,
+        data.projectedValue,
+        data.projectedGain,
+        data.willingnessToPay,
+        (data.concerns || []).join(", "),
+        data.recommendationLikelihood,
+        data.name || "",
+        data.email || "",
+        data.feedback || ""
+      ]);
+
+      return ContentService
+        .createTextOutput(JSON.stringify({ status: "ok" }))
+        .setMimeType(ContentService.MimeType.JSON);
+
+    } catch (err) {
+      return ContentService
+        .createTextOutput(JSON.stringify({ status: "error", message: err.message }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+  }
+
+  function doGet(e) {
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: "WaveRider Survey API active" }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+
+  // ── Setup Instructions ──────────────────────────────────────────
+  // 1. Create a new Google Sheet
+  // 2. Extensions → Apps Script → paste the code above
+  // 3. Replace SHEET_ID with your Sheet ID (from the URL)
+  // 4. Deploy → New deployment → Web app
+  // 5. Copy the deployment URL into GOOGLE_SCRIPT_URL at the top of this file
+  ══════════════════════════════════════════════════════════════════
+  -->
+
+</body>
+</html>
